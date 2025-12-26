@@ -1,416 +1,73 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Love Message</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
-            font-family: 'Arial', sans-serif;
-            overflow: hidden;
-            position: relative;
-        }
- 
-        body::before {
-            content: '♥';
-            position: absolute;
-            font-size: 2rem;
-            color: rgba(255, 255, 255, 0.3);
-            animation: floating 3s infinite ease-in-out;
-        }
-
-        @keyframes floating {
-
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg);
-            }
-
-            50% {
-                transform: translateY(-20px) rotate(180deg);
-            }
-        }
-
-         .main-content {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            padding: 20px;
-        }
-
-        .container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            max-width: 90%;
-            width: 500px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .container::after {
-            content: '';
-            position: absolute;
-            bottom: -50%;
-            right: -50%;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, #ff9a9e 0%, transparent 70%);
-            opacity: 0.3;
-            border-radius: 50%;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #ff6b6b;
-            margin-bottom: 2rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .buttons-container {
-            position: relative;
-            min-height: 60px;
-            /* Height for buttons */
-            margin-top: 20px;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            font-size: 1.2rem;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 0 1rem;
-            font-weight: bold;
-        }
-
-        #yes-button {
-            background: #ff6b6b;
-            color: white;
-            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
-        }
-
-        #yes-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
-        }
-
-        #no-button {
-            background: rgba(255, 154, 157, 0.24)63;
-            color: #ff6b6b;
-            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
-            position: absolute;
-            transition: all 0.2s ease;
-        }
-
-        #no-button:hover {
-            transform: scale(1.1);
-        }
-
-        .success-message {
-            display: none;
-            font-size: 2rem;
-            color: #ff6b6b;
-            margin-top: 2rem;
-            animation: fadeIn 1s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hearts {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            top: 0;
-            left: 0;
-        }
-
-        .heart {
-            position: absolute;
-            animation: heartFloat 4s ease-in infinite;
-        }
-
-         footer {
-            width: 100%;
-            padding: 1rem;
-            text-align: center;
-            color: white;
-            background: rgba(138, 26, 26, 0.5);
-            backdrop-filter: blur(4px);
-            margin-top: auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .footer-heart {
-            color: #ff6b6b;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.3); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes heartFloat {
-            0% {
-                transform: translateY(100vh) scale(0);
-            }
-
-            100% {
-                transform: translateY(-100vh) scale(1);
-            }
-        }
-
-        @media (max-width: 576px) {
-            h1 {
-                font-size: 1.8rem;
-            }
-
-            .btn {
-                padding: 0.8rem 1.5rem;
-                font-size: 1rem;
-            }
-
-            .container {
-                padding: 1.5rem;
-            }
-
-            .success-message {
-                font-size: 1.5rem;
-            }
-            footer {
-                font-size: 0.9rem;
-                padding: 0.8rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposed Her</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <div class="hearts"></div>
-    <div class="main-content">
-        <div class="container">
-            <div id="question-container">
-                <h1>Will you be my Valentine?</h1>
-                <div class="buttons-container">
-                    <button id="yes-button" class="btn">Yes</button>
-                    <button id="no-button" class="btn">No</button>
-                </div>
-            </div>
-            <div class="success-message">
-                Thanks for accepting! ♥
-            </div>
-        </div>
+  <div class="container" id="app">
+
+    <!-- Screen 1 -->
+    <div class="screen" data-screen="1">
+      <div class="tenor-gif-embed" data-postid="22885016" data-share-method="host" data-aspect-ratio="1.04918" data-width="100%">
+        <a href="https://tenor.com/view/manja-gif-22885016">Manja Sticker</a> from
+        <a href="https://tenor.com/search/manja-stickers">Manja Stickers</a>
+      </div>
+      <h1>Do you love me? 🤗</h1>
+      <p>Chiku is all yours 💖</p>
+      <div class="btn">
+        <a href="#" class="next" data-next="yes">Yes</a>
+        <a href="#" class="next" data-next="2">No</a>
+      </div>
     </div>
-    <footer>
-        <div class="footer-content">
-            <p>Made with <span class="footer-heart">♥</span> by Samandari</p>
-        </div>
-    </footer>
-    <script>
-        $(document).ready(function () {
-            function getRandomPosition() {
-                const container = $('.buttons-container');
-                const containerRect = container[0].getBoundingClientRect();
-                const buttonWidth = $('#no-button').outerWidth();
-                const buttonHeight = $('#no-button').outerHeight();
 
-                const maxX = window.innerWidth - buttonWidth;
-                const maxY = window.innerHeight - buttonHeight;
-
-                const randomX = Math.max(0, Math.min(Math.random() * maxX, maxX));
-                const randomY = Math.max(0, Math.min(Math.random() * maxY, maxY));
-
-                return { x: randomX, y: randomY };
-            }
-
-            function moveNoButton() {
-                const newPosition = getRandomPosition();
-                $('#no-button').css({
-                    'position': 'fixed',
-                    'left': newPosition.x + 'px',
-                    'top': newPosition.y + 'px',
-                    'transform': 'translate(0, 0)'
-                });
-            }
-
-            function createHeart() {
-                const heart = $('<div class="heart">♥</div>');
-                const startPositionLeft = Math.random() * window.innerWidth;
-                const size = Math.random() * 20 + 10;
-
-                heart.css({
-                    left: startPositionLeft + 'px',
-                    fontSize: size + 'px',
-                    color: `rgba(255, ${Math.random() * 100 + 100}, ${Math.random() * 100 + 100}, 0.6)`,
-                });
-
-                $('.hearts').append(heart);
-
-                setTimeout(() => {
-                    heart.remove();
-                }, 4000);
-            }
-
-            // Move No button automatically every second
-            setInterval(moveNoButton, 600);
-
-            // Initial position for No button
-            moveNoButton();
-
-            // Move No button on hover
-            $('#no-button').on('mouseover', function () {
-                moveNoButton();
-            });
-
-            // Yes button click handler
-            $('#yes-button').click(function () {
-                $('#question-container').fadeOut(500, function () {
-                    $('.success-message').fadeIn(500);
-                });
-            });
-
-            // Create floating hearts
-            setInterval(createHeart, 300);
-
-            // Handle window resize
-            $(window).resize(function () {
-                moveNoButton();
-            });
-        });
-    </script>
-</body>
-
-</html>
-
-
-
-<!-- <!DOCTYPE html>
-<html>
-<head>
-    <title>I Love You</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            var coordinates = []; // Array to store pre-generated coordinates
-
-            // Generate random coordinates and store them in the array
-            function generateRandomCoordinates() {
-                var coordinatesCount = 100; // Number of pre-generated coordinates
-                for (var i = 0; i < coordinatesCount; i++) {
-                    var x = Math.floor(Math.random() * window.innerWidth);
-                    var y = Math.floor(Math.random() * window.innerHeight);
-                    coordinates.push({ x: x, y: y });
-                }
-            } 
-
-            // Get a random coordinate from the array and move the button
-            function moveButtonRandomly() {
-                var randomIndex = Math.floor(Math.random() * coordinates.length);
-                var randomCoordinate = coordinates[randomIndex];
-                $('#no-button').css({ left: randomCoordinate.x + 'px', top: randomCoordinate.y + 'px' });
-            }
-
-            $('#yes-button').click(function() {
-                $.get('popup.html', function(data) {
-                    $('#popup-container').html(data);
-                });
-            });
-
-            $('#no-button').mouseenter(function() {
-                moveButtonRandomly();
-            });
-
-            generateRandomCoordinates(); // Generate the random coordinates
-
-            // Initial button position
-            moveButtonRandomly();
-        });
-    </script>
-    <style>
-        #no-button {
-            position: absolute;
-            left: 0;
-            top: 0;
-            font-size: 4vw; /* Relative font size based on viewport width */
-            padding: 1rem 2rem;
-        }
-
-        #yes-button {
-                font-size: 4vw; /* Adjust the font size for smaller screens */
-                padding: 1rem 2rem; /* Adjust the padding for smaller screens */
-            }
-
-        h1 {
-            font-size: 6vw; /* Relative font size based on viewport width */
-            margin-top: 5vh; /* Relative margin based on viewport height */
-        }
-
-
-
-        @media (max-width: 576px) {
-            /* Styles for screens smaller than or equal to 576px */
-            #no-button {
-                font-size: 9vw; /* Adjust the font size for smaller screens */
-                padding: 0.5rem 1rem; /* Adjust the padding for smaller screens */
-            }
-
-            #yes-button {
-                font-size: 9vw; /* Adjust the font size for smaller screens */
-                padding: 0.5rem 1rem; /* Adjust the padding for smaller screens */
-            }
-
-            h1 {
-                font-size: 12vw; /* Adjust the font size for smaller screens */
-                margin-top: 10vh; /* Adjust the margin for smaller screens */
-            }
-        }
-    </style>
-</head>
-<body class="vh-100">
-    <div class="container">
-        <h1 class="mt-5">Do you like me?</h1>
-        <div class="mt-3">
-            <button id="yes-button" class="btn btn-primary">Yes</button>
-            <button id="no-button" class="btn btn-danger">No</button>
-        </div>
-        <div id="popup-container" class="mt-3"></div>
+    <!-- Screen 2 -->
+    <div class="screen" data-screen="2">
+      <div class="tenor-gif-embed" data-postid="22050818" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+        <a href="https://tenor.com/view/mochi-gif-22050818">Mochi Sticker</a> from
+        <a href="https://tenor.com/search/mochi-stickers">Mochi Stickers</a>
+      </div>
+      <h1>Please think again 🙄</h1>
+      <p>That was way too fast… give it another thought 😥</p>
+      <div class="btn">
+        <a href="#" class="next" data-next="yes">Yes</a>
+        <a href="#" class="next" data-next="3">No</a>
+      </div>
     </div>
+
+    <!-- Screen 3 -->
+    <div class="screen" data-screen="3">
+      <div class="tenor-gif-embed" data-postid="15195810" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+        <a href="https://tenor.com/view/couple-forgive-me-asking-for-forgiveness-begging-crying-gif-15195810">Couple Forgive Me Sticker</a> from
+        <a href="https://tenor.com/search/couple-stickers">Couple Stickers</a>
+      </div>
+      <h1>One more chance to think! 😣</h1>
+      <p>Why are you doing this? Please say yes 😣</p>
+      <div class="btn">
+        <a href="#" class="next" data-next="yes">Yes</a>
+        <a href="#" class="next" id="move-random">No</a>
+      </div>
+    </div>
+
+    <!-- Final Screen -->
+    <div class="screen" data-screen="yes">
+      <div class="tenor-gif-embed" data-postid="253027946666209433" data-share-method="host" data-aspect-ratio="1.37853" data-width="100%">
+        <a href="https://tenor.com/view/mochi-cat-mochi-and-goma-goma-and-peach-mochi-mochi-peach-cat-gif-gif-253027946666209433">Mochi Cat GIF</a> from
+        <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
+      </div>
+      <h1>I knew it! You love me so much 😘</h1>
+      <div class="petals-container">
+        <!-- petals added dynamically -->
+      </div>
+    </div>
+
+  </div>
+
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+  <script src="navigation.js"></script>
+  <script src="moveNoButton.js"></script>
+  <script src="hearts.js"></script>
 </body>
 </html>
